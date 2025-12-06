@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  phone-lap-classifier:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: doan25
+    volumes:
+      - .:/app         # ✅ Mount toàn bộ thư mục hiện tại
+    working_dir: /app  # ✅ Đảm bảo bạn chạy đúng thư mục
+    tty: true
+    command: python doan.py  # ✅ (nếu cần chạy ngay)
